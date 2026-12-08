@@ -1,0 +1,7 @@
+/usr/lib64/libreoffice/program/soffice.bin: /tmp/_MEI3lhJG8/libexpat.so.1: no version information available (required by /usr/lib64/libreoffice/program/libsaxlo.so)
+/usr/lib64/libreoffice/program/soffice.bin: /tmp/_MEI3lhJG8/libexpat.so.1: no version information available (required by /usr/lib64/libreoffice/program/libsaxlo.so)
+/usr/lib64/libreoffice/program/soffice.bin: /tmp/_MEI3lhJG8/libexpat.so.1: no version information available (required by /usr/lib64/libreoffice/program/libsaxlo.so)
+/usr/lib64/libreoffice/program/soffice.bin: /tmp/_MEI3lhJG8/libexpat.so.1: no version information available (required by /usr/lib64/libreoffice/program/libsaxlo.so)
+/usr/lib64/libreoffice/program/soffice.bin: /tmp/_MEI3lhJG8/libexpat.so.1: no version information available (required by /usr/lib64/libreoffice/program/libsaxlo.so)
+/usr/lib64/libreoffice/program/soffice.bin: /tmp/_MEI3lhJG8/libssl.so.3: version `OPENSSL_3.2.0' not found (required by /lib64/libcurl.so.4)
+/usr/lib64/libreoffice/program/soffice.bin: /tmp/_MEI3lhJG8/libssl.so.3: version `OPENSSL_3.5.0' not found (required by /lib64/libngtcp2_crypto_ossl.so.0)

@@ -1,0 +1,1 @@
+Resonanz, Artikulation, Atemstütze, Intonation – all das prägt, wie eine Stimme wahrgenommen wird und wie sie sich für die Person anfühlt. Nachhaltige Stimmarbeit bedeutet, etwas zu finden, das wirklich passt: keine Performanz, sondern ein Ausdruck deines authentischsten Ichs.

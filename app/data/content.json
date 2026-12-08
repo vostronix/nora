@@ -1,0 +1,406 @@
+{
+  "_anleitung": [
+    "Hier stehen alle Inhalte der App. Neue Wörter oder Sätze einfach in eine Gruppe eintragen – oder eine neue Gruppe anlegen.",
+    "Jeder Eintrag steht in \"Anführungszeichen\", Einträge werden mit Komma getrennt. Nach dem letzten Eintrag einer Liste KEIN Komma.",
+    "Bei Übungen vom Typ \"read\" ist \"items\" entweder eine Liste oder ein Objekt mit Gruppen (Gruppenname: Liste). Die Gruppennamen dienen nur der Übersicht.",
+    "\"perRound\" = wie viele Einträge pro Durchgang zufällig gezogen werden. In \"short\" wird {n} durch diese Zahl ersetzt.",
+    "In Texten bei \"info\" wird **so** fett dargestellt.",
+    "Nach dem Ändern in sw.js die VERSION hochzählen, damit installierte Apps die neuen Inhalte sicher bekommen."
+  ],
+  "presets": [
+    {
+      "label": "Feminin",
+      "target": 210,
+      "tolerance": 45
+    },
+    {
+      "label": "Androgyn",
+      "target": 165,
+      "tolerance": 20
+    },
+    {
+      "label": "Maskulin",
+      "target": 120,
+      "tolerance": 35
+    }
+  ],
+  "info": {
+    "title": "Gut zu wissen",
+    "items": [
+      "Als feminin wahrgenommen werden meist etwa **165–255 Hz**, als maskulin etwa **85–155 Hz**. Dazwischen liegt ein androgyner Bereich.",
+      "Die Tonhöhe ist nur ein Teil der Stimme – Resonanz, Sprachmelodie und Artikulation wirken genauso stark.",
+      "Übe locker und in kurzen Einheiten. Wenn es kratzt oder wehtut: Pause machen."
+    ]
+  },
+  "feedback": {
+    "noVoice": "Wir haben kaum Stimme gehört – versuch es gern noch mal etwas lauter.",
+    "levels": [
+      {
+        "minPercent": 80,
+        "text": "Wunderbar – sehr sicher im Ziel!"
+      },
+      {
+        "minPercent": 50,
+        "text": "Gut gemacht – das sitzt schon richtig oft."
+      },
+      {
+        "minPercent": 0,
+        "text": "Jede Runde zählt. Hör dir vorher ruhig den Zielton an."
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "id": "hold",
+      "type": "hold",
+      "name": "Ton halten",
+      "icon": "◎",
+      "short": "{repetitions} × {seconds} Sekunden im Ziel",
+      "description": "Summe oder sprich ein langes „mmm“ oder „a“ und halte die Stimme {seconds} Sekunden am Stück im Zielbereich – {repetitions}-mal.",
+      "repetitions": 3,
+      "seconds": 5
+    },
+    {
+      "id": "siren",
+      "type": "siren",
+      "name": "Sirene",
+      "icon": "∿",
+      "short": "Der Linie folgen",
+      "description": "Folge der breiten Linie im Verlauf mit deiner Stimme – am besten auf „u“, „ng“ oder mit Lippenflattern. Rechts siehst du, was als Nächstes kommt.",
+      "seconds": 30,
+      "periodSeconds": 6,
+      "semitones": 4
+    },
+    {
+      "id": "words",
+      "type": "read",
+      "name": "Wörter",
+      "icon": "Aa",
+      "short": "{n} einzelne Wörter",
+      "description": "Sprich jedes Wort ruhig und deutlich in deiner Zielstimme. Tippe auf „Weiter“, wenn du fertig bist.",
+      "perRound": 10,
+      "items": {
+        "Klingende Laute": [
+          "Mama",
+          "Oma",
+          "Name",
+          "Nein",
+          "Nie",
+          "immer",
+          "Lila",
+          "Melodie",
+          "Mond",
+          "Meer",
+          "Wolle",
+          "Welle",
+          "Linie",
+          "Lama",
+          "Limo",
+          "Mumie",
+          "Nummer",
+          "Mühle",
+          "Lamm",
+          "Wellen",
+          "Wiener",
+          "Malen",
+          "Lamelle",
+          "Mühe",
+          "Laune",
+          "Minimum",
+          "Mineral",
+          "Lineal",
+          "Maler",
+          "Löwe"
+        ],
+        "Natur & Wetter": [
+          "Sonne",
+          "Wolke",
+          "Himmel",
+          "Wiese",
+          "Blume",
+          "Regen",
+          "Nebel",
+          "Schnee",
+          "Wind",
+          "Baum",
+          "Wald",
+          "Insel",
+          "Biene",
+          "Rose",
+          "Tulpe",
+          "Morgen",
+          "Abend",
+          "Mittag",
+          "Sommer",
+          "Winter",
+          "Frühling",
+          "Herbst",
+          "Stern",
+          "Mondlicht",
+          "Regenbogen",
+          "Bergsee",
+          "Wellenrauschen",
+          "Lavendel",
+          "Lilie",
+          "Mohn"
+        ],
+        "Essen & Trinken": [
+          "Nudeln",
+          "Milch",
+          "Honig",
+          "Banane",
+          "Mango",
+          "Limette",
+          "Mandel",
+          "Brötchen",
+          "Marmelade",
+          "Zitrone",
+          "Kaffee",
+          "Tee",
+          "Wasser",
+          "Kuchen",
+          "Erdbeere",
+          "Himbeere",
+          "Pflaume",
+          "Lasagne",
+          "Salat",
+          "Suppe"
+        ],
+        "Alltag": [
+          "Hallo",
+          "Danke",
+          "Bitte",
+          "Tschüss",
+          "Willkommen",
+          "Entschuldigung",
+          "vielleicht",
+          "natürlich",
+          "wunderbar",
+          "genau",
+          "Minute",
+          "Termin",
+          "Telefon",
+          "Nachricht",
+          "Wohnung",
+          "Fenster",
+          "Lampe",
+          "Tasche",
+          "Schlüssel",
+          "Rechnung",
+          "Musik",
+          "Familie",
+          "Freundin",
+          "Nachbarin",
+          "Kollegin",
+          "Urlaub",
+          "Bahnhof",
+          "Ausweis",
+          "Einkauf",
+          "Geburtstag"
+        ],
+        "Gefühle": [
+          "Liebe",
+          "Freude",
+          "Mut",
+          "Ruhe",
+          "Hoffnung",
+          "Lachen",
+          "Wärme",
+          "Stolz",
+          "Glück",
+          "Neugier",
+          "leicht",
+          "sanft",
+          "hell",
+          "warm",
+          "klar",
+          "fröhlich",
+          "mutig",
+          "gelassen",
+          "lebendig",
+          "frei"
+        ],
+        "Mehrsilbig (anspruchsvoller)": [
+          "Bibliothek",
+          "Apotheke",
+          "Universität",
+          "Restaurant",
+          "Information",
+          "Kalender",
+          "Melancholie",
+          "Harmonie",
+          "Abenteuer",
+          "Schmetterling",
+          "Lieblingsfarbe",
+          "Sonnenblume",
+          "Marienkäfer",
+          "Wassermelone",
+          "Mittagspause",
+          "Wochenende",
+          "Nachmittag",
+          "Morgenkaffee",
+          "Lebensfreude",
+          "Stimmübung"
+        ]
+      }
+    },
+    {
+      "id": "counting",
+      "type": "read",
+      "name": "Zählen & Tage",
+      "icon": "123",
+      "short": "{n} Reihen sprechen",
+      "description": "Automatisierte Reihen sind ideal, um die neue Stimme ohne Nachdenken zu üben.",
+      "perRound": 6,
+      "items": {
+        "Zahlen": [
+          "Eins, zwei, drei, vier, fünf",
+          "Sechs, sieben, acht, neun, zehn",
+          "Elf, zwölf, dreizehn, vierzehn, fünfzehn",
+          "Sechzehn, siebzehn, achtzehn, neunzehn, zwanzig",
+          "Zehn, zwanzig, dreißig, vierzig, fünfzig",
+          "Sechzig, siebzig, achtzig, neunzig, hundert",
+          "Zwei, vier, sechs, acht, zehn",
+          "Eins, drei, fünf, sieben, neun",
+          "Zehn, neun, acht, sieben, sechs",
+          "Fünf, vier, drei, zwei, eins"
+        ],
+        "Tage, Monate & Zeiten": [
+          "Montag, Dienstag, Mittwoch",
+          "Donnerstag, Freitag, Samstag, Sonntag",
+          "Januar, Februar, März",
+          "April, Mai, Juni",
+          "Juli, August, September",
+          "Oktober, November, Dezember",
+          "Frühling, Sommer, Herbst, Winter",
+          "Morgens, mittags, abends, nachts"
+        ],
+        "ABC, Farben & Töne": [
+          "A, B, C, D, E, F, G",
+          "H, I, J, K, L, M, N",
+          "O, P, Q, R, S, T, U",
+          "V, W, X, Y, Z",
+          "Rot, Orange, Gelb, Grün, Blau, Lila",
+          "Do, Re, Mi, Fa, So, La, Ti, Do"
+        ]
+      }
+    },
+    {
+      "id": "sentences",
+      "type": "read",
+      "name": "Sätze lesen",
+      "icon": "¶",
+      "short": "{n} Alltagssätze",
+      "description": "Lies jeden Satz so, wie du ihn im Alltag sagen würdest – mit natürlicher Sprachmelodie.",
+      "perRound": 8,
+      "items": {
+        "Kennenlernen & Smalltalk": [
+          "Hallo, wie geht es dir heute?",
+          "Schön, dich kennenzulernen!",
+          "Wie war dein Wochenende?",
+          "Das Wetter ist heute wirklich wunderschön.",
+          "Ich wohne seit drei Jahren in Berlin.",
+          "Am Wochenende treffe ich mich mit meinen Freundinnen.",
+          "Ich freue mich schon sehr auf den Urlaub.",
+          "Was machst du heute Abend?",
+          "Hast du Lust, mit ins Kino zu kommen?",
+          "Ich lese gerade ein richtig spannendes Buch.",
+          "Mein Lieblingsessen sind Nudeln mit Tomatensoße.",
+          "Wir sehen uns morgen um neun Uhr.",
+          "Das klingt nach einer wunderbaren Idee!",
+          "Ich habe heute so viel gelacht.",
+          "Erzähl mal, wie ist es dir ergangen?"
+        ],
+        "Café & Restaurant": [
+          "Ich hätte gern einen Kaffee mit Hafermilch, bitte.",
+          "Einen Tisch für zwei Personen, bitte.",
+          "Könnte ich bitte die Speisekarte haben?",
+          "Ich nehme die Gemüselasagne und ein Wasser.",
+          "Das war wirklich sehr lecker, vielen Dank.",
+          "Können wir bitte bezahlen?",
+          "Stimmt so, schönen Tag noch!",
+          "Ist in dem Kuchen Nuss enthalten?"
+        ],
+        "Einkaufen": [
+          "Haben Sie das auch in einer anderen Größe?",
+          "Wo finde ich die Milch, bitte?",
+          "Kann ich mit Karte zahlen?",
+          "Ich brauche bitte eine Tüte.",
+          "Ich schaue mich nur ein bisschen um, danke.",
+          "Was kostet diese Jacke?",
+          "Ich möchte das gerne umtauschen."
+        ],
+        "Telefon & Termine": [
+          "Guten Tag, ich rufe wegen meines Termins an.",
+          "Könnten Sie das bitte noch einmal wiederholen?",
+          "Ich würde gerne einen Termin vereinbaren.",
+          "Passt Ihnen Donnerstag um zehn Uhr?",
+          "Leider muss ich meinen Termin absagen.",
+          "Können Sie mich bitte zurückrufen?",
+          "Ich buchstabiere meinen Namen gern für Sie.",
+          "Vielen Dank, dann bis nächste Woche!",
+          "Mit wem spreche ich bitte?",
+          "Einen Moment bitte, ich hole schnell einen Stift."
+        ],
+        "Unterwegs": [
+          "Entschuldigung, ist dieser Platz noch frei?",
+          "Ich nehme heute den Bus um halb acht.",
+          "Wie komme ich am besten zum Bahnhof?",
+          "Fährt diese Bahn zum Alexanderplatz?",
+          "Eine Fahrkarte nach Hamburg, bitte.",
+          "Können Sie mir sagen, wie spät es ist?",
+          "Ich glaube, ich habe mich verlaufen.",
+          "Ist es weit bis zur nächsten Haltestelle?"
+        ],
+        "Arbeit & Uni": [
+          "Guten Morgen zusammen, wie geht es euch?",
+          "Ich schicke dir die Unterlagen gleich per Mail.",
+          "Lass uns das in der Mittagspause besprechen.",
+          "Ich habe dazu noch eine kurze Frage.",
+          "Das Meeting beginnt in zehn Minuten.",
+          "Könntest du mir dabei kurz helfen?",
+          "Ich bin heute leider etwas später dran.",
+          "Danke für die gute Zusammenarbeit!"
+        ],
+        "Arzt & Ämter": [
+          "Ich habe seit gestern Halsschmerzen.",
+          "Mein Termin ist um vierzehn Uhr dreißig.",
+          "Hier ist meine Versichertenkarte.",
+          "Wie oft soll ich das Medikament nehmen?",
+          "Ich möchte meinen Namen ändern lassen.",
+          "Welche Unterlagen brauche ich dafür?"
+        ],
+        "Gefühle & Selbstbewusstsein": [
+          "Ich bin stolz auf mich.",
+          "Meine Stimme gehört zu mir.",
+          "Heute ist ein guter Tag.",
+          "Ich nehme mir Zeit für mich.",
+          "Ich darf so klingen, wie ich mich fühle.",
+          "Jeden Tag wird es ein bisschen leichter.",
+          "Ich freue mich auf alles, was kommt."
+        ],
+        "Fragen (Sprachmelodie nach oben)": [
+          "Kommst du morgen auch mit?",
+          "Hast du meine Nachricht bekommen?",
+          "Wollen wir zusammen spazieren gehen?",
+          "Ist das wirklich wahr?",
+          "Magst du lieber Tee oder Kaffee?"
+        ],
+        "Ausrufe (Sprachmelodie & Ausdruck)": [
+          "Oh, wie schön!",
+          "Das ist ja großartig!",
+          "Herzlichen Glückwunsch zum Geburtstag!",
+          "Wie lieb von dir, danke!",
+          "Na, so eine Überraschung!"
+        ],
+        "Längere Sätze": [
+          "Wenn die Sonne scheint, gehe ich am liebsten im Park spazieren.",
+          "Gestern habe ich mit meiner Mutter telefoniert und wir haben lange gequatscht.",
+          "Nach der Arbeit koche ich mir etwas Leckeres und mache es mir gemütlich.",
+          "Im Sommer möchte ich ans Meer fahren und einfach nur die Wellen hören.",
+          "Meine Nachbarin hat mir heute Morgen frische Brötchen vorbeigebracht."
+        ]
+      }
+    }
+  ]
+}

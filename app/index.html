@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nora Klar – TIN Stimmtraining</title>
+  <meta name="description" content="Stimmtraining für trans, inter und nicht-binäre Menschen: Zielfrequenz einstellen und die eigene Stimmhöhe live sehen.">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#CE2A8E">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Stimmtraining">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Nunito+Sans:wght@700&family=Outfit:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Theme vor dem ersten Paint setzen (kein Aufblitzen)
+    (function () {
+      var t = localStorage.getItem('sk-theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+      // Statusleiste/Titelleiste passend zum Theme einfärben
+      document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#2A1622' : '#CE2A8E';
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Nora Klar – TIN Stimmtraining, Startseite">
+      <img class="logo" src="assets/logo.png" width="578" height="181" alt="Nora Klar – TIN Stimmtraining">
+    </a>
+    <div class="topbar-actions">
+    <button id="installBtn" class="install-btn" type="button" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v8.2l3.3-3.3 1.4 1.4L12 16 6.3 10.3l1.4-1.4 3.3 3.3V4ZM5 18h14v2H5z"/></svg>
+      <span>Installieren</span>
+    </button>
+    <button id="themeToggle" class="icon-btn" type="button" aria-label="Farbschema wechseln">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
+    </button>
+    </div>
+  </header>
+
+  <div id="updateBar" class="update-bar" role="status" hidden>
+    <span>Eine neue Version ist da.</span>
+    <button type="button">Neu laden</button>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Bereiche">
+    <button class="tab" role="tab" type="button" data-view="free" aria-selected="true" aria-controls="trainView">Frei üben</button>
+    <button class="tab" role="tab" type="button" data-view="exercise" aria-selected="false" aria-controls="trainView" tabindex="-1">Übungen</button>
+    <button class="tab" role="tab" type="button" data-view="progress" aria-selected="false" aria-controls="progressView" tabindex="-1">Fortschritt</button>
+  </nav>
+
+  <main class="layout" id="trainView">
+    <div class="main-col">
+    <section id="exercisePanel" class="card exercise" aria-live="polite" hidden></section>
+
+    <section class="card live" aria-labelledby="liveTitle">
+      <h1 id="liveTitle" class="visually-hidden">Live-Stimmhöhe</h1>
+
+      <div class="readout">
+        <div class="hz-wrap" aria-live="off">
+          <span id="hz" class="hz">–</span><span class="hz-unit">Hz</span>
+        </div>
+        <div class="readout-meta">
+          <span id="note" class="note">–</span>
+          <span id="status" class="status" data-state="idle">Bereit</span>
+        </div>
+      </div>
+
+      <div class="gauge" aria-hidden="true">
+        <div id="gaugeBand" class="gauge-band"></div>
+        <div id="gaugeMarker" class="gauge-marker"></div>
+        <div class="gauge-scale">
+          <span>60</span><span>100</span><span>150</span><span>200</span><span>300</span><span>400</span>
+        </div>
+      </div>
+
+      <div class="graph-wrap">
+        <canvas id="graph" aria-label="Verlauf der Stimmhöhe der letzten Sekunden" role="img"></canvas>
+      </div>
+
+      <div class="actions">
+        <button id="startBtn" class="btn btn-primary" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1a7 7 0 0 0 6-6.9h-2Z"/></svg>
+          <span>Mikrofon starten</span>
+        </button>
+        <button id="toneBtn" class="btn btn-secondary" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3Zm13.5 2A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4Z"/></svg>
+          <span>Zielton hören</span>
+        </button>
+        <button id="recBtn" class="btn btn-secondary btn-rec" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>
+          <span>Aufnehmen</span>
+        </button>
+      </div>
+      <p id="micError" class="error" role="alert" hidden></p>
+    </section>
+
+    <section id="lastRecording" class="card" aria-labelledby="lastRecTitle" hidden>
+      <h2 id="lastRecTitle">Letzte Aufnahme</h2>
+      <div id="lastRecordingSlot"></div>
+      <p class="hint">Alle Aufnahmen findest du unter „Fortschritt“.</p>
+    </section>
+    </div>
+
+    <aside class="side">
+      <section class="card" aria-labelledby="targetTitle">
+        <h2 id="targetTitle">Zielfrequenz</h2>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="target">Ziel</label>
+            <output id="targetOut" for="target">200 Hz</output>
+          </div>
+          <input id="target" type="range" min="80" max="350" step="1" value="200">
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="tol">Toleranz</label>
+            <output id="tolOut" for="tol">± 20 Hz</output>
+          </div>
+          <input id="tol" type="range" min="5" max="60" step="1" value="20">
+        </div>
+
+        <p class="range-text">Zielbereich: <strong id="rangeText">180 – 220 Hz</strong></p>
+
+        <div class="presets" id="presets" role="group" aria-label="Voreinstellungen"></div>
+
+        <div class="switch-field" id="hapticField">
+          <label class="switch-row" for="hapticToggle">
+            <span>
+              <span class="switch-label">Vibration außerhalb des Ziels</span>
+              <span class="hint" id="hapticHint">Zu tief: zwei kurze Impulse · zu hoch: ein langer.</span>
+            </span>
+            <input id="hapticToggle" class="switch" type="checkbox" role="switch">
+          </label>
+        </div>
+
+        <details class="advanced">
+          <summary>Mikrofon-Empfindlichkeit</summary>
+          <div class="field">
+            <div class="field-head">
+              <label for="sens">Empfindlichkeit</label>
+              <output id="sensOut" for="sens">Mittel</output>
+            </div>
+            <input id="sens" type="range" min="1" max="10" step="1" value="5">
+            <p class="hint">Erhöhen, wenn deine Stimme nicht erkannt wird. Verringern bei lauten Hintergrundgeräuschen.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="card" aria-labelledby="statsTitle">
+        <div class="card-head">
+          <h2 id="statsTitle">Diese Übung</h2>
+          <button id="resetBtn" class="link-btn" type="button">Zurücksetzen</button>
+        </div>
+        <dl class="stats">
+          <div><dt>Im Zielbereich</dt><dd id="statIn">–</dd></div>
+          <div><dt>Durchschnitt</dt><dd id="statAvg">–</dd></div>
+          <div><dt>Sprechzeit</dt><dd id="statTime">0 s</dd></div>
+        </dl>
+      </section>
+
+      <section class="card info" id="infoCard" hidden>
+        <h2 id="infoTitle"></h2>
+        <ul id="infoList"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <main id="progressView" class="layout progress-layout" aria-label="Fortschritt" hidden></main>
+
+  <footer class="footer">
+    <p>Nora Klar · Stimme. Sprache. Klarheit. – Deine Aufnahme verlässt nie dein Gerät.</p>
+  </footer>
+
+  <script src="pitch.js"></script>
+  <script src="store.js"></script>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+  <script src="exercises.js"></script>
+  <script src="haptics.js"></script>
+  <script src="recorder.js"></script>
+  <script src="progress.js"></script>
+  <script src="pwa.js"></script>
+</body>
+</html>

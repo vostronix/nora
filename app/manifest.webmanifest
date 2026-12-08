@@ -1,0 +1,36 @@
+{
+  "id": "./",
+  "name": "Nora Klar – TIN Stimmtraining",
+  "short_name": "Stimmtraining",
+  "description": "Stimmtraining für trans, inter und nicht-binäre Menschen: Zielfrequenz einstellen, Stimmhöhe live sehen, geführte Übungen und Fortschritt.",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FDE4F3",
+  "theme_color": "#CE2A8E",
+  "categories": ["health", "lifestyle", "education"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Übungen",
+      "short_name": "Übungen",
+      "description": "Geführte Stimmübungen starten",
+      "url": "./#uebungen",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Fortschritt",
+      "short_name": "Fortschritt",
+      "description": "Deinen Fortschritt und deine Aufnahmen ansehen",
+      "url": "./#fortschritt",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

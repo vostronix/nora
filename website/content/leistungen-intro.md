@@ -1,0 +1,1 @@
+Nachhaltige Stimmarbeit bedeutet, etwas zu finden, das wirklich passt – keine Performanz, sondern ein Ausdruck deines authentischsten Ichs. Stimmarbeit ist auch Körperarbeit: Atem, Anspannung und jahrelang erlernte Gewohnheiten, all das lebt in der Stimme.
