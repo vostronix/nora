@@ -1,0 +1,21 @@
+{
+  "client_id": "https://vostronix.github.io/nora/app/client-metadata.json",
+  "client_name": "stimmKlar* Stimmtraining",
+  "client_uri": "https://vostronix.github.io/nora/app/",
+  "logo_uri": "https://vostronix.github.io/nora/app/assets/icon-192.png",
+  "redirect_uris": [
+    "https://vostronix.github.io/nora/app/",
+    "https://vostronix.github.io/nora/app/index.html"
+  ],
+  "scope": "atproto repo:io.github.vostronix.stimmklar.session repo:io.github.vostronix.stimmklar.exercise repo:io.github.vostronix.stimmklar.recording repo:io.github.vostronix.stimmklar.settings blob:audio/* rpc?lxm=chat.bsky.convo.getConvoForMembers&lxm=chat.bsky.convo.getConvo&lxm=chat.bsky.convo.getMessages&lxm=chat.bsky.convo.sendMessage&lxm=chat.bsky.convo.updateRead&aud=did%3Aweb%3Aapi.bsky.chat%23bsky_chat",
+  "grant_types": [
+    "authorization_code",
+    "refresh_token"
+  ],
+  "response_types": [
+    "code"
+  ],
+  "token_endpoint_auth_method": "none",
+  "application_type": "web",
+  "dpop_bound_access_tokens": true
+}

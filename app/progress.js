@@ -120,7 +120,8 @@
   goalSel.addEventListener('change', () => { Store.setGoal(+goalSel.value); render(); });
 
   $('#clearAll').addEventListener('click', async () => {
-    if (!confirm('Wirklich alle Übungsdaten und Aufnahmen löschen? Das kann nicht rückgängig gemacht werden.')) return;
+    const remote = window.Sync && Sync.active ? ' Auch die Kopie in deinem verbundenen Konto wird gelöscht.' : '';
+    if (!confirm('Wirklich alle Übungsdaten und Aufnahmen löschen?' + remote + ' Das kann nicht rückgängig gemacht werden.')) return;
     await Store.clearAll().catch(() => {});
     render();
   });
@@ -347,5 +348,7 @@
   });
 
   SK.on('view', (v) => { if (v === 'progress') render(); });
+  // Nach einer Synchronisation neu zeichnen, falls Fortschritt gerade offen ist
+  window.addEventListener('sk-synced', () => { if (SK.view === 'progress') render(); });
   SK.on('settings', drawCharts);
 })();

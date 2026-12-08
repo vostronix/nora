@@ -41,6 +41,10 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v8.2l3.3-3.3 1.4 1.4L12 16 6.3 10.3l1.4-1.4 3.3 3.3V4ZM5 18h14v2H5z"/></svg>
       <span>Installieren</span>
     </button>
+    <button id="accountBtn" class="icon-btn account-btn" type="button" aria-haspopup="dialog" aria-label="Mit Bluesky anmelden">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5Z"/></svg>
+      <img id="accountBtnImg" class="account-btn-img" alt="" hidden>
+    </button>
     <button id="themeToggle" class="icon-btn" type="button" aria-label="Farbschema wechseln">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
     </button>
@@ -183,6 +187,113 @@
     <p>Nora Klar · Stimme. Sprache. Klarheit. – Deine Aufnahme verlässt nie dein Gerät.</p>
   </footer>
 
+  <button id="chatFab" class="chat-fab" type="button" aria-haspopup="dialog" aria-label="Nora schreiben">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg>
+    <span class="chat-fab-label">Nora schreiben</span>
+    <span id="chatBadge" class="chat-badge" hidden>0</span>
+  </button>
+
+  <dialog id="chatDialog" class="chat-dialog" aria-labelledby="chatName">
+    <div class="chat-head">
+      <img id="chatAvatar" class="chat-avatar" alt="" hidden>
+      <div class="chat-who">
+        <h2 id="chatName">Nora</h2>
+        <p id="chatHandle" class="hint">über Bluesky</p>
+      </div>
+      <form method="dialog"><button class="dialog-close" type="submit" aria-label="Chat schließen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6Z"/></svg>
+      </button></form>
+    </div>
+
+    <div id="chatLoggedOut" class="chat-pane" hidden>
+      <p>Schreib Nora eine Direktnachricht über Bluesky, zum Beispiel mit Fragen zu deinen Übungen oder für einen Termin.</p>
+      <p class="hint">Dafür meldest du dich mit deinem Bluesky-Konto an. Deine Übungsdaten werden dabei nur synchronisiert, wenn du das ausdrücklich einschaltest.</p>
+      <button id="chatLoginBtn" class="btn btn-primary" type="button">Mit Bluesky anmelden</button>
+    </div>
+
+    <div id="chatScopeMissing" class="chat-pane" hidden>
+      <p>Für den Chat braucht die App eine zusätzliche Erlaubnis. Melde dich dafür einmal neu an. Deine Daten bleiben erhalten.</p>
+      <button id="chatReloginBtn" class="btn btn-primary" type="button">Erneut anmelden</button>
+    </div>
+
+    <div id="chatMain" class="chat-main" hidden>
+      <div id="chatList" class="chat-list" role="log" aria-live="polite" aria-label="Nachrichten"></div>
+      <p id="chatEmpty" class="chat-empty hint">Noch keine Nachrichten. Schreib Nora einfach, sie antwortet über Bluesky.</p>
+      <form id="chatForm" class="chat-form">
+        <label class="sr-only" for="chatInput">Nachricht an Nora</label>
+        <textarea id="chatInput" rows="1" maxlength="1000" placeholder="Nachricht schreiben …" required></textarea>
+        <button id="chatSendBtn" class="chat-send" type="submit" aria-label="Senden">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5 3 10l12 2-12 2Z"/></svg>
+        </button>
+      </form>
+    </div>
+
+    <p id="chatNotice" class="account-error" role="alert" hidden></p>
+  </dialog>
+
+  <dialog id="accountDialog" class="account-dialog" aria-labelledby="accountTitle">
+    <div class="dialog-head">
+      <h2 id="accountTitle">Konto &amp; Synchronisierung</h2>
+      <form method="dialog"><button class="dialog-close" type="submit" aria-label="Schließen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6Z"/></svg>
+      </button></form>
+    </div>
+
+    <div id="accountOut">
+      <p>Melde dich mit deinem Bluesky-Konto (AT Protocol) an, um Nora zu schreiben und, wenn du möchtest, Übungseinheiten, Ergebnisse, Einstellungen und Aufnahmen auf all deinen Geräten zu haben.</p>
+      <div class="privacy-note" role="note">
+        <strong>Wichtig: Synchronisierte Daten sind öffentlich.</strong>
+        Alles, was synchronisiert wird, liegt in deinem Konto-Speicher und kann dort von jeder Person abgerufen werden, auch deine Sprachaufnahmen.
+        Es erscheint nicht in deinem Bluesky-Feed. Wenn das für dich nicht passt, nutze die App ohne Anmeldung oder mit einem eigenen, separaten Konto.
+      </div>
+      <form id="loginForm" class="login-form">
+        <label for="handleInput">Dein Handle</label>
+        <input id="handleInput" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" inputmode="url" placeholder="name.bsky.social" required>
+        <label class="check-row" for="syncOptIn">
+          <input id="syncOptIn" type="checkbox" checked>
+          <span>Übungsdaten mit dem Konto synchronisieren (öffentlich)</span>
+        </label>
+        <button id="loginBtn" class="btn btn-primary" type="submit">Anmelden</button>
+      </form>
+      <p class="hint">Du wirst zu deinem Anbieter weitergeleitet, die App sieht dein Passwort nie. Sie kann nicht posten. Für den Chat darf sie Direktnachrichten lesen und senden; das nutzt sie nur für das Gespräch mit Nora. Direktnachrichten sind nicht öffentlich.</p>
+    </div>
+
+    <div id="accountIn" hidden>
+      <div class="account-who">
+        <img id="accountAvatar" class="account-avatar" alt="" hidden>
+        <div>
+          <p id="accountName" class="account-name"></p>
+          <p id="accountHandle" class="hint"></p>
+        </div>
+      </div>
+      <p id="syncStatus" class="sync-status" role="status"></p>
+      <label class="switch-row" for="syncToggle">
+        <span>
+          <span class="switch-label">Übungsdaten synchronisieren</span>
+          <span class="hint">Öffentlich in deinem Konto. Beim Ausschalten bleibt bereits Synchronisiertes im Konto, bis du es löschst.</span>
+        </span>
+        <input id="syncToggle" class="switch" type="checkbox" role="switch">
+      </label>
+      <label class="switch-row switch-sub" for="syncRecToggle">
+        <span>
+          <span class="switch-label">Aufnahmen synchronisieren</span>
+          <span class="hint">Die Audiodateien liegen dann öffentlich in deinem Konto.</span>
+        </span>
+        <input id="syncRecToggle" class="switch" type="checkbox" role="switch">
+      </label>
+      <div class="dialog-actions">
+        <button id="syncNowBtn" class="btn btn-secondary" type="button">Jetzt synchronisieren</button>
+        <button id="logoutBtn" class="btn btn-secondary" type="button">Abmelden</button>
+      </div>
+      <div class="danger-zone">
+        <button id="wipeRemoteBtn" class="btn btn-danger" type="button">Alle App-Daten aus dem Konto löschen</button>
+        <p class="hint">Löscht alles, was die App in deinem Bluesky-Konto gespeichert hat. Auf diesem Gerät bleibt alles erhalten.</p>
+      </div>
+    </div>
+
+    <p id="accountError" class="account-error" role="alert" hidden></p>
+  </dialog>
+
   <script src="pitch.js"></script>
   <script src="store.js"></script>
   <script src="content.js"></script>
@@ -192,5 +303,7 @@
   <script src="recorder.js"></script>
   <script src="progress.js"></script>
   <script src="pwa.js"></script>
+  <script type="module" src="sync.js"></script>
+  <script type="module" src="chat.js"></script>
 </body>
 </html>

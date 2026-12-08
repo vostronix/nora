@@ -1,5 +1,7 @@
 /* Lokale Speicherung: Übungseinheiten & Übungsergebnisse (localStorage),
- * Aufnahmen inkl. Audio (IndexedDB). Nichts verlässt das Gerät. */
+ * Aufnahmen inkl. Audio (IndexedDB). Ohne Anmeldung verlässt nichts das Gerät;
+ * mit AT-Protocol-Login gleicht sync.js die Daten mit dem Konto ab.
+ * Jede Änderung meldet sich als Event "sk-store" ({kind, action}). */
 (function () {
   'use strict';
 
@@ -10,6 +12,9 @@
   }
   function write(key, val) {
     try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) { /* Speicher voll */ }
+  }
+  function changed(kind, action, extra) {
+    window.dispatchEvent(new CustomEvent('sk-store', { detail: Object.assign({ kind, action }, extra) }));
   }
 
   function dayKey(ts) {
@@ -48,7 +53,9 @@
       const all = read(KEYS.sessions);
       all.push(s);
       write(KEYS.sessions, all);
+      changed('sessions', 'add');
     },
+    setSessions(list) { write(KEYS.sessions, list.slice().sort((a, b) => a.ts - b.ts)); },
 
     exercises: () => read(KEYS.exercises),
     addExercise(e) {
@@ -56,22 +63,35 @@
       all.push(e);
       if (all.length > 300) all.splice(0, all.length - 300);
       write(KEYS.exercises, all);
+      changed('exercises', 'add');
     },
+    setExercises(list) { write(KEYS.exercises, list.slice().sort((a, b) => a.ts - b.ts).slice(-300)); },
 
     goal: () => +localStorage.getItem(KEYS.goal) || 10,
-    setGoal: (min) => localStorage.setItem(KEYS.goal, String(min)),
+    setGoal(min, silent) {
+      localStorage.setItem(KEYS.goal, String(min));
+      if (!silent) changed('settings', 'change');
+    },
 
-    addRecording: (rec) => tx('readwrite', (s) => s.add(rec)),
+    async addRecording(rec, silent) {
+      const id = await tx('readwrite', (s) => s.add(rec));
+      if (!silent) changed('recordings', 'add');
+      return id;
+    },
     recordings: async () => {
       const all = (await tx('readonly', (s) => s.getAll())) || [];
       return all.sort((a, b) => a.ts - b.ts);
     },
-    deleteRecording: (id) => tx('readwrite', (s) => s.delete(id)),
+    async deleteRecording(id, silent) {
+      await tx('readwrite', (s) => s.delete(id));
+      if (!silent) changed('recordings', 'delete');
+    },
 
     async clearAll() {
       localStorage.removeItem(KEYS.sessions);
       localStorage.removeItem(KEYS.exercises);
       await tx('readwrite', (s) => s.clear());
+      changed('all', 'clear');
     },
   };
 })();

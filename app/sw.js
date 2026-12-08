@@ -2,7 +2,7 @@
  * Bei jeder Änderung an App-Dateien VERSION erhöhen, damit alle Geräte die neuen Dateien bekommen. */
 'use strict';
 
-const VERSION = 'v4';
+const VERSION = 'v8';
 const APP_CACHE = 'nk-app-' + VERSION;
 const FONT_CACHE = 'nk-fonts-v1';
 
@@ -20,6 +20,9 @@ const APP_SHELL = [
   './recorder.js',
   './progress.js',
   './pwa.js',
+  './sync.js',
+  './chat.js',
+  './vendor/atproto-oauth.js',
   './manifest.webmanifest',
   './assets/logo.png',
   './assets/icon-192.png',

@@ -859,6 +859,9 @@ html[data-theme="light"] .page { background: var(--muted-bg); }
   margin-bottom: .35em;
 }
 
+/* Überschrift einer News-Karte aus Markdown (## …) im Stil des kleinen Titels */
+h2.news-date { font-family: inherit; line-height: 1.4; margin: 0 0 .35em; }
+.news-item > :last-child { margin-bottom: 0; }
 .news-item ul { margin: .5em 0 1em; }
 .news-item li { margin-bottom: .3em; }
 
@@ -1056,6 +1059,73 @@ html[data-theme="light"] .page { background: var(--muted-bg); }
   .skel { animation: none; }
   .bsky-more .btn.is-loading::before { animation: none; border-right-color: currentColor; opacity: .5; }
 }
+
+/* ---------- Termine von atmo.rsvp (aktuelles.html, js/events.js) ---------- */
+.events-list[hidden] { display: none; }
+.events-list { display: grid; gap: 1.1rem; margin: 0 0 1rem; }
+.events-status { margin: 0 0 1rem; }
+.events-status .link-btn {
+  border: 0; background: none; padding: 0; font: inherit; font-weight: 700;
+  color: var(--accent); text-decoration: underline; cursor: pointer;
+}
+.events-more { margin: 0 0 2.2rem; font-size: .92rem; }
+
+.event-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1.1rem;
+  align-items: start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-card);
+  padding: 1.2rem 1.4rem;
+  box-shadow: var(--shadow-card);
+  animation: bskyIn .5s ease both;
+}
+.event-cal {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 4rem; height: 4.3rem; border-radius: 10px;
+  background: #CE2A8E; color: #fff; /* Pink Deep: Weiß 4,8:1 in hell und dunkel */
+  line-height: 1.05; text-align: center; flex-shrink: 0;
+}
+.event-cal-month { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.event-cal-day { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 1.75rem; }
+.event-body { min-width: 0; }
+.event-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 .45rem; }
+.event-tag {
+  font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  padding: .15rem .55rem; border-radius: 9999px;
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  color: var(--text);
+}
+.event-tag-soft { background: transparent; border: 1px solid var(--border); color: var(--text-muted); }
+.event-tag-status { background: #FADA89; color: #2A0F26; }
+.event-title { margin: 0 0 .3rem; font-size: 1.15rem; line-height: 1.3; }
+.event-title a { color: inherit; text-decoration: none; }
+.event-title a:hover { color: var(--accent); text-decoration: underline; }
+.event-when { margin: 0 0 .2rem; font-weight: 700; font-size: .93rem; }
+.event-where { margin: 0 0 .2rem; font-size: .93rem; color: var(--text-muted); }
+.event-desc {
+  margin: .5rem 0 .6rem; font-size: .93rem; white-space: pre-line; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.event-foot { margin: 0; font-size: .85rem; }
+.event-thumb {
+  width: 120px; aspect-ratio: 1; object-fit: cover;
+  border-radius: 8px; border: 1px solid var(--border);
+}
+.event-card.is-cancelled .event-title a { text-decoration: line-through; }
+.event-skel .event-cal { border-radius: 10px; }
+.event-skel .skel-line { margin-bottom: .7rem; }
+
+@media (max-width: 600px) {
+  .event-card { grid-template-columns: auto 1fr; padding: 1.1rem 1.1rem; gap: .9rem; }
+  .event-thumb { grid-column: 1 / -1; grid-row: 1; width: 100%; aspect-ratio: 16 / 9; }
+  .event-cal { width: 3.4rem; height: 3.7rem; }
+  .event-cal-day { font-size: 1.45rem; }
+}
+@media (prefers-reduced-motion: reduce) { .event-card { animation: none; } }
 
 /* ---------- Kontakt / Buchung ---------- */
 
@@ -1444,3 +1514,44 @@ body.js-ready .img-reveal.revealed { clip-path: inset(-40px); scale: 1; }
   .btn:hover, .card:hover { transform: none; }
 
 }
+
+/* ---------- Markdown-Inhalte (js/site.js) ---------- */
+/* Bis der Text aus content/*.md geladen ist, nicht den alten/leeren Stand zeigen */
+html.md-pending [data-markdown]:not([data-markdown-ready]) { visibility: hidden; }
+/* Hinweis beim direkten Öffnen als Datei in Chrome/Edge (nur beim Bearbeiten sichtbar) */
+.md-hint {
+  margin: 1rem auto; max-width: 70ch; padding: .8rem 1rem; border-radius: 8px;
+  background: #FADA89; color: #2A0F26; font-size: .9rem;
+}
+
+/* ---------- Startseite: Bereich mit Bild, z. B. die App (content/start.md) ---------- */
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+.feature-text > h2 { margin-bottom: .6em; }
+.feature-text > p { font-size: clamp(1.02rem, 1.3vw, 1.15rem); max-width: 54ch; }
+.feature-text ul { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: .6rem; }
+.feature-text li { position: relative; padding-left: 1.9rem; }
+.feature-text li::before {
+  content: ""; position: absolute; left: 0; top: .2em;
+  width: 1.25rem; height: 1.25rem; border-radius: 50%;
+  background: #CE2A8E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 70% no-repeat;
+}
+.feature-media { margin: 0; display: flex; justify-content: center; }
+.feature-media img {
+  width: min(300px, 100%); height: auto; display: block;
+  border: 9px solid #2A0F26; border-radius: 34px;
+  box-shadow: 0 30px 60px -24px rgba(42, 15, 38, .55), 0 0 0 1px rgba(255, 255, 255, .08);
+  rotate: 2.5deg;
+  transition: rotate .4s ease;
+}
+.feature-media img:hover { rotate: 0deg; }
+@media (max-width: 760px) {
+  .feature { grid-template-columns: 1fr; }
+  .feature-media img { width: min(260px, 80%); rotate: 0deg; }
+}
+@media (prefers-reduced-motion: reduce) { .feature-media img { transition: none; } }
+[data-theme="dark"] .feature-media img { border-color: #4A2B40; box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .7), 0 0 0 1px rgba(242, 123, 194, .35); }

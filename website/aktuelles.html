@@ -50,31 +50,17 @@
     <div class="container stagger">
       <h1>Aktuelles</h1>
 
-      <article class="news-item">
-        <p class="news-date">Praxiseröffnung</p>
-        <p>
-          Am <strong>01.10.2026</strong> öffnet die Praxis <strong>stimmKlar*</strong> in der
-          Simplonstr.&nbsp;21 in Berlin Friedrichshain. Anmeldungen für logopädische Behandlungen
-          auf Kassenrezept sind ab sofort möglich unter
-          <a href="mailto:info@noraklar.de">info@noraklar.de</a>.
-        </p>
-      </article>
+      <!-- Text kommt aus content/aktuelles.md: jeder ##-Abschnitt wird eine Karte -->
+      <div data-markdown="content/aktuelles.md" data-markdown-sections="news"></div>
 
-      <article class="news-item">
-        <p class="news-date">Offene Gruppe – trans* Stimmtraining</p>
-        <p>
-          Einmal im Monat biete ich ehrenamtlich eine offene Gruppe bei meinem Kooperationspartner
-          <strong>TrIQ transinterqueer e.V.</strong> in der Gürtelstr.&nbsp;35 an.
-          Die Teilnahme ist kostenfrei.
-        </p>
-        <ul>
-          <li>Donnerstag, 03.09.2026 · 19 – 20:30 Uhr</li>
-          <li>Donnerstag, 01.10.2026 · 19 – 20:30 Uhr</li>
-          <li>Donnerstag, 05.11.2026 · 19 – 20:30 Uhr</li>
-          <li>Donnerstag, 03.12.2026 · 19 – 20:30 Uhr</li>
-        </ul>
-        <p>Anmeldungen oder Absagen gerne vorab unter <a href="mailto:info@noraklar.de">info@noraklar.de</a>.</p>
-      </article>
+      <h2>Termine</h2>
+      <!-- Inhalt wird per js/events.js von atmo.rsvp (AT Protocol) geladen -->
+      <p id="eventsStatus" class="muted events-status" role="status" data-no-reveal hidden></p>
+      <div id="eventsList" class="events-list" data-no-reveal hidden></div>
+      <p id="eventsMore" class="events-more" data-no-reveal hidden>
+        <a href="https://atmo.rsvp" target="_blank" rel="noopener noreferrer">Alle Termine auf atmo.rsvp →</a>
+      </p>
+      <noscript><p class="muted">Die Termine benötigen JavaScript.</p></noscript>
 
       <h2>Neuigkeiten auf Bluesky</h2>
       <!-- Inhalt wird per js/bluesky.js aus der öffentlichen Bluesky-API geladen -->
@@ -116,6 +102,7 @@
   </div>
 </footer>
 
+<script src="js/events.js"></script>
 <script src="js/bluesky.js"></script>
 <script src="js/site.js"></script>
 </body>

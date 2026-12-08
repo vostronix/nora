@@ -51,7 +51,18 @@
       return defaults;
     }
   }
-  function saveSettings() { localStorage.setItem('sk-settings', JSON.stringify(settings)); }
+  function saveSettings(silent) {
+    localStorage.setItem('sk-settings', JSON.stringify(settings));
+    if (!silent) window.dispatchEvent(new CustomEvent('sk-store', { detail: { kind: 'settings', action: 'change' } }));
+  }
+  // Von außen (Synchronisation) gesetzte Werte übernehmen, ohne erneut eine Änderung zu melden
+  function applySettings(values) {
+    for (const k of ['target', 'tol', 'sens']) {
+      if (Number.isFinite(values[k])) settings[k] = values[k];
+    }
+    applySettingsToUI();
+    saveSettings(true);
+  }
 
   const lo = () => settings.target - settings.tol;
   const hi = () => settings.target + settings.tol;
@@ -543,7 +554,7 @@
     get stream() { return state.stream; },
     get view() { return state.view; },
     get colors() { return colors; },
-    start, stop, setView, drawCurve, fitCanvas, guideHit,
+    start, stop, setView, drawCurve, fitCanvas, guideHit, applySettings,
     guide: null, // function(t) → Hz | null; Führungslinie im Live-Verlauf
     on(evt, fn) {
       listeners[evt].push(fn);
