@@ -4,6 +4,7 @@
  *   zu hoch  → ein langer Impuls („runter!“)
  *   zurück im Ziel → ein ganz kurzes Tippen als Bestätigung
  * Bei der Sirenen-Übung zählt die Führungslinie statt des festen Zielbereichs.
+ * Außerdem: kurzes Tippen bei Buttons, Tabs, Schaltern und Menüs (eigener Schalter).
  * Nutzt die Vibration API (Android-Browser). Safari auf dem iPhone unterstützt
  * sie nicht – dort wird der Schalter mit Hinweis deaktiviert. */
 (function () {
@@ -30,6 +31,8 @@
   if (toggle) {
     toggle.checked = enabled;
     toggle.disabled = !supported;
+    const tapToggleEl = document.getElementById('hapticTapToggle');
+    if (tapToggleEl && !supported) { tapToggleEl.checked = false; tapToggleEl.disabled = true; }
     if (!supported && hint) {
       hint.textContent = 'Dein Browser unterstützt keine Vibration (z. B. Safari auf dem iPhone).';
     }
@@ -40,6 +43,30 @@
     });
   }
   if (!supported) return;
+
+  /* ---------- Tipp-Feedback für Buttons, Tabs, Schalter und Menüs ---------- */
+  const TAP_KEY = 'sk-haptic-tap';
+  const TAP = 'button, [role="tab"], [role="switch"], [role="button"], input[type="checkbox"], input[type="radio"], select, summary, a[href]';
+  const tapToggle = document.getElementById('hapticTapToggle');
+  let tapEnabled = localStorage.getItem(TAP_KEY) !== 'off';
+  if (tapToggle) {
+    tapToggle.checked = tapEnabled;
+    tapToggle.addEventListener('change', () => {
+      tapEnabled = tapToggle.checked;
+      localStorage.setItem(TAP_KEY, tapEnabled ? 'on' : 'off');
+    });
+  }
+  let lastTap = 0;
+  document.addEventListener('click', (e) => {
+    if (!tapEnabled || !(e.target instanceof Element)) return;
+    const hit = e.target.closest(TAP);
+    if (!hit || hit.matches(':disabled, [aria-disabled="true"]')) return;
+    // Klick auf ein Label löst einen zweiten Klick am Schalter aus: nur einmal vibrieren
+    if (e.timeStamp - lastTap < 60) return;
+    lastTap = e.timeStamp;
+    // Starten/Stoppen des Mikrofons etwas deutlicher als normale Buttons
+    navigator.vibrate(hit.id === 'startBtn' ? 20 : 10);
+  });
 
   let outSince = null;   // seit wann außerhalb (nur während Stimme erkannt wird)
   let lastBuzz = 0;

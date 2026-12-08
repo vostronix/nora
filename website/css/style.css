@@ -123,9 +123,14 @@ html[data-theme="light"] main a:not(.btn):not(.brand) { color: var(--hover); }
    – deshalb weiß statt Dunkelgrau (#3A3A3A). Nur direkte Kinder des Containers:
    Karten, News-Items & Note-Boxes behalten ihren hellen Flächen-Stil.
    Hero & .page (helles Muted-Pink wie der Hero) bleiben bewusst dunkel. */
-html[data-theme="light"] .section:not(.section-muted) > .container > h2,
-html[data-theme="light"] .section:not(.section-muted) > .container > p {
+html[data-theme="light"] .section:not(.section-muted) > .container > :is(h2, h3, p, ul, ol, blockquote, .lead, .feature),
+html[data-theme="light"] .section:not(.section-muted) > .container > .feature > .feature-text {
   color: #FFFFFF;
+}
+/* Textlinks auf Pink: weiß statt Pink Deep (Pink auf Pink wäre unlesbar) */
+html[data-theme="light"] .section:not(.section-muted) > .container > :is(h2, h3, p, ul, ol, blockquote, .lead, .feature) a:not(.btn) {
+  color: #FFFFFF;
+  text-decoration-color: rgba(255, 255, 255, .7);
 }
 
 :focus-visible {

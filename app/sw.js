@@ -2,7 +2,7 @@
  * Bei jeder Änderung an App-Dateien VERSION erhöhen, damit alle Geräte die neuen Dateien bekommen. */
 'use strict';
 
-const VERSION = 'v8';
+const VERSION = 'v9';
 const APP_CACHE = 'nk-app-' + VERSION;
 const FONT_CACHE = 'nk-fonts-v1';
 

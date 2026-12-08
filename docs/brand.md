@@ -33,7 +33,8 @@ themes via `html[data-theme]`.
 | Muted Pink | `#FDE4F3` | Hero, pages and secondary surfaces |
 | White | `#FFFFFF` | Cards and surfaces |
 | Text | `#3A3A3A` | Text on light surfaces |
-| Text on Pink | `#2A0F26` | Text on pink surfaces and light ghost buttons |
+| Text on Pink | `#FFFFFF` | All text and text links placed directly on the Pink page background |
+| Plum | `#2A0F26` | Text on light buttons, ghost buttons and yellow labels |
 | Muted Text | `#5E4B57` | Secondary text |
 | Border | `#D991BC` | Borders on light surfaces |
 | Sky Blue | `#5BCEFA` | Trans-flag gradient on action buttons and header; `--nav-highlight` is declared but not currently applied |
@@ -47,6 +48,15 @@ In the light theme, the primary action button has a white fill, dark plum text
 (`#2A0F26`) and a trans-flag gradient border (`#5BCEFA`, `#F5A9B8`, `#FFFFFF`).
 The ghost button uses a translucent white fill and white border with the same
 dark text. The CTA token (`#1D21E2`) is not the visible light-theme button fill.
+
+**Rule: no dark text on pink.** Anything that sits directly on the Pink
+(`#EB52AD`) page background – headings, paragraphs, intros, lists, quotes and
+text links – is white (`#FFFFFF`); links stay underlined in translucent white.
+Dark text (`#3A3A3A`, `#2A0F26`) is only used on light surfaces: white cards,
+Muted Pink areas, buttons and yellow labels. In the stylesheet this is the
+`html[data-theme="light"] .section:not(.section-muted) > .container > …` rule.
+White on Pink reaches about 3.3:1, which meets WCAG AA for large text only;
+keep longer body copy on Pink short, or place it on a card.
 
 ### Dark theme
 

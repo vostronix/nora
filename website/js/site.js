@@ -31,12 +31,18 @@
   });
   applyTheme();
 
-  /* ---------- Leichtes haptisches Feedback auf Touch-Geräten ---------- */
+  /* ---------- Leichtes haptisches Feedback auf Touch-Geräten ----------
+     Kurzes Tippen bei Buttons, Menü- und Navigationslinks (Android-Browser;
+     Safari auf dem iPhone kennt die Vibration API nicht). Das Menü-Symbol
+     bekommt einen etwas kräftigeren Impuls. */
   const coarsePointer = window.matchMedia("(pointer: coarse)");
   if (typeof navigator.vibrate === "function") {
+    const TAP = "button, a.btn, [role='button'], summary, .brand, .main-nav a, .site-footer nav a, .copyright a";
     document.addEventListener("click", (event) => {
       if (!coarsePointer.matches || !(event.target instanceof Element)) return;
-      if (event.target.closest("button, a.btn")) navigator.vibrate(10);
+      const hit = event.target.closest(TAP);
+      if (!hit || hit.matches(":disabled, [aria-disabled='true']")) return;
+      navigator.vibrate(hit.id === "navToggle" ? 18 : 10);
     });
   }
 
@@ -73,16 +79,17 @@
       return ok && !/^(mailto|tel|#)/i.test(ok)
         ? `<img src="${escapeHtml(ok)}" alt="${alt}" loading="lazy" decoding="async">` : "";
     });
-    out = out.replace(/(?<!!)\[([^\]]+)\]\(([^)\s]+)\)/g, (m, label, href) => {
+    // (Bilder sind oben schon ersetzt; kein Lookbehind – ältere Safari-Versionen kennen ihn nicht)
+    out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, label, href) => {
       const ok = safeHref(href.replace(/&amp;/g, "&"));
       if (!ok) return label;
       const ext = /^https?:/i.test(ok) ? ' target="_blank" rel="noopener noreferrer"' : "";
       return `<a href="${escapeHtml(ok)}"${ext}>${label}</a>`;
     });
     // **fett** – darf auf ein Sternchen enden („**stimmKlar***“)
-    out = out.replace(/\*\*(?=\S)(.+?\**)(?<=\S)\*\*(?!\*)/g, "<strong>$1</strong>");
+    out = out.replace(/\*\*(?=\S)(.*?\S\**)\*\*(?!\*)/g, "<strong>$1</strong>");
     // *kursiv* – nur, wenn das Sternchen nicht direkt an einem Wort klebt (trans*, inter*)
-    out = out.replace(/(^|[\s(„"'>–-])\*(?=[^\s*])(.+?)(?<=[^\s*])\*(?![\p{L}\p{N}*])/gu, "$1<em>$2</em>");
+    out = out.replace(/(^|[\s(„"'>–-])\*(?=[^\s*])(.*?[^\s*])\*(?![\p{L}\p{N}*])/gu, "$1<em>$2</em>");
     // Harte Zeilenumbrüche: zwei Leerzeichen oder Backslash am Zeilenende
     out = out.replace(/( {2,}|\\)\n/g, "<br>\n");
     return out;
